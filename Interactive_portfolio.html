@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Vivek | Personal Portfolio</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Internal CSS -->
+    <style>
+        :root {
+            --bg: #0b0618;
+            --bg-secondary: #160d2b;
+            --card: #201238;
+            --purple: #a855f7;
+            --pink: #e879f9;
+            --text: #f5f0ff;
+            --muted: #c0b5d5;
+            --border: rgba(192, 132, 252, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        section {
+            padding: 85px 0;
+        }
+
+        /* Navigation */
+
+        .navbar {
+            background: rgba(11, 6, 24, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            font-size: 29px;
+            font-weight: 800;
+            color: var(--pink);
+        }
+
+        .navbar-brand:hover {
+            color: white;
+        }
+
+        .nav-link {
+            color: var(--text);
+            font-weight: 500;
+            margin: 0 8px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--pink);
+        }
+
+        .navbar-toggler {
+            border: 1px solid var(--purple);
+        }
+
+        /* Hero Section */
+
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            background:
+                radial-gradient(circle at 80% 35%,
+                    #49206e 0%, transparent 38%),
+                radial-gradient(circle at 10% 90%,
+                    #251047 0%, transparent 40%),
+                var(--bg);
+        }
+
+        .hero-tag {
+            display: inline-block;
+            color: var(--pink);
+            background: rgba(168, 85, 247, 0.12);
+            border: 1px solid var(--border);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 6vw, 76px);
+            font-weight: 800;
+            line-height: 1.15;
+        }
+
+        .gradient-text {
+            background: linear-gradient(
+                90deg, #c084fc, #e879f9, #818cf8
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero h2 {
+            font-size: clamp(21px, 3vw, 32px);
+            color: var(--pink);
+            min-height: 48px;
+            margin: 15px 0;
+        }
+
+        .hero p {
+            color: var(--muted);
+            line-height: 1.9;
+            max-width: 580px;
+        }
+
+        /* Buttons */
+
+        .btn-main {
+            background: linear-gradient(
+                135deg, #9333ea, #c026d3
+            );
+            color: white;
+            border: none;
+            padding: 12px 26px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-main:hover {
+            color: white;
+            transform: translateY(-4px);
+            box-shadow: 0 0 25px #a855f777;
+        }
+
+        .btn-outline-purple {
+            border: 1px solid var(--purple);
+            color: var(--text);
+            padding: 12px 26px;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .btn-outline-purple:hover {
+            background: var(--purple);
+            color: white;
+        }
+
+        /* Hero Image */
+
+        .profile-wrapper {
+            position: relative;
+            width: min(340px, 85vw);
+            aspect-ratio: 1;
+            margin: 30px auto;
+            padding: 7px;
+            border-radius: 50%;
+            background: linear-gradient(
+                135deg, #e879f9, #9333ea, #6366f1
+            );
+            box-shadow: 0 0 45px #a855f766;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .profile-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 6px solid var(--bg);
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        /* Common Sections */
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(30px, 4vw, 44px);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--muted);
+            margin-bottom: 40px;
+        }
+
+        .section-line {
+            width: 75px;
+            height: 4px;
+            background: linear-gradient(
+                90deg, var(--purple), var(--pink)
+            );
+            border-radius: 10px;
+            margin: 0 auto 15px;
+        }
+
+        .alternate {
+            background: var(--bg-secondary);
+        }
+
+        /* Glass Cards */
+
+        .glass-card {
+            background: linear-gradient(
+                145deg, #24163e, #180e2c
+            );
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 26px;
+            height: 100%;
+            transition: transform 0.3s,
+                        box-shadow 0.3s;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 30px #a855f725;
+            border-color: var(--purple);
+        }
+
+        .glass-card p {
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .card-icon {
+            color: var(--pink);
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        /* About */
+
+        .about-text {
+            color: var(--muted);
+            line-height: 1.9;
+        }
+
+        /* Skills */
+
+        .skill-name {
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .progress {
+            height: 9px;
+            background: #38264e;
+            border-radius: 20px;
+        }
+
+        .progress-bar {
+            background: linear-gradient(
+                90deg, #9333ea, #e879f9
+            );
+            border-radius: 20px;
+        }
+
+        /* Projects */
+
+        .project-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin-bottom: 20px;
+        }
+
+        .project-tag {
+            display: inline-block;
+            background: #38204f;
+            color: #e9c5ff;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin: 3px;
+        }
+
+        /* Contact */
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: var(--text);
+            padding: 17px;
+            margin-bottom: 15px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow-wrap: anywhere;
+            transition: 0.3s;
+        }
+
+        .contact-link i {
+            color: var(--pink);
+            font-size: 23px;
+        }
+
+        .contact-link:hover {
+            background: #34204f;
+            color: white;
+            transform: translateX(5px);
+        }
+
+        /* Footer */
+
+        footer {
+            text-align: center;
+            padding: 25px 15px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            background: #090513;
+        }
+
+        /* Back to Top */
+
+        #backToTop {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: none;
+            background: var(--purple);
+            color: white;
+            z-index: 1000;
+            display: none;
+            font-size: 22px;
+        }
+
+        /* Scroll Animation */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 0.7s, transform 0.7s;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Typing Cursor */
+
+        .cursor {
+            color: var(--pink);
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        /* Mobile Responsive */
+
+        @media (max-width: 767px) {
+            section {
+                padding: 55px 0;
+            }
+
+            .hero {
+                text-align: center;
+                min-height: auto;
+                padding: 45px 0;
+            }
+
+            .hero p {
+                margin: 0 auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .profile-wrapper {
+                width: 220px;
+            }
+
+            .nav-link {
+                padding: 12px 0;
+            }
+
+            .glass-card {
+                padding: 20px;
+            }
+
+            .contact-link {
+                font-size: 14px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+
+            <a class="navbar-brand" href="#home">
+                Vivek<span style="color:white;">.</span>
+            </a>
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarMenu"
+                    aria-controls="navbarMenu"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse"
+                 id="navbarMenu">
+
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">Skills</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="row align-items-center g-4">
+
+                <div class="col-md-7">
+
+                    <span class="hero-tag">
+                        <i class="bi bi-stars"></i>
+                        Welcome to my portfolio
+                    </span>
+
+                    <h1>
+                        Hi, I'm
+                        <span class="gradient-text">Vivek</span>
+                    </h1>
+
+                    <h2>
+                        <span id="typing">AI & DS Student</span>
+                        <span class="cursor">|</span>
+                    </h2>
+
+                    <p>
+                        I am a second-year Artificial Intelligence
+                        and Data Science engineering student at SPPU.
+                        I am passionate about programming, technology,
+                        artificial intelligence and building innovative
+                        solutions.
+                    </p>
+
+                    <div class="hero-buttons d-flex flex-wrap gap-3 mt-4">
+
+                        <a href="#projects" class="btn btn-main">
+                            <i class="bi bi-code-slash"></i>
+                            My Projects
+                        </a>
+
+                        <a href="#contact"
+                           class="btn btn-outline-purple">
+                            <i class="bi bi-envelope"></i>
+                            Contact Me
+                        </a>
+
+                    </div>
+                </div>
+
+                <div class="col-md-5">
+                    <div class="profile-wrapper">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=700&q=85"
+                            alt="Futuristic digital technology artwork">
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me -->
+    <section id="about" class="alternate">
+        <div class="container reveal">
+
+            <h2 class="section-title gradient-text">About Me</h2>
+            <div class="section-line"></div>
+
+            <p class="section-subtitle">
+                Get to know me
+            </p>
+
+            <div class="row g-4">
+
+                <div class="col-lg-8">
+                    <div class="glass-card">
+
+                        <h3>Hello! I'm Vivek Ritesh Labade.</h3>
+
+                        <p class="about-text mt-3">
+                            I am a second-year engineering student
+                            pursuing Artificial Intelligence and Data
+                            Science (AI & DS) at SPPU.
+                        </p>
+
+                        <p class="about-text">
+                            I am interested in programming, web
+                            development, artificial intelligence
+                            and data science. I enjoy learning
+                            new skills, exploring innovative ideas
+                            and improving my technical knowledge.
+                        </p>
+
+                        <p class="about-text">
+                            My goal is to become a skilled AI
+                            professional and contribute to building
+                            useful and innovative solutions.
+                        </p>
+
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="glass-card">
+
+                        <i class="bi bi-mortarboard card-icon"></i>
+
+                        <h4>Education</h4>
+
+                        <p>
+                            <strong>Engineering</strong><br>
+                            Artificial Intelligence & Data Science
+                        </p>
+
+                        <p>
+                            <i class="bi bi-building"></i>
+                            SPPU
+                        </p>
+
+                        <p>
+                            <i class="bi bi-geo-alt"></i>
+                            Nashik, Maharashtra
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Skills -->
+    <section id="skills">
+        <div class="container reveal">
+
+            <h2 class="section-title gradient-text">
+                Technical Skills
+            </h2>
+
+            <div class="section-line"></div>
+
+            <p class="section-subtitle">
+                Technologies and areas of learning
+            </p>
+
+            <div class="row g-4">
+
+                <div class="col-sm-6 col-lg-4">
+                    <div class="glass-card text-center">
+                        <i class="bi bi-filetype-html card-icon"></i>
+                        <h4>HTML</h4>
+                        <p>Web page structure and content.</p>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-lg-4">
+                    <div class="glass-card text-center">
+                        <i class="bi bi-filetype-css card-icon"></i>
+                        <h4>CSS</h4>
+                        <p>Responsive layouts and styling.</p>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-lg-4">
+                    <div class="glass-card text-center">
+                        <i class="bi bi-filetype-js card-icon"></i>
+                        <h4>JavaScript</h4>
+                        <p>Interactive web page functionality.</p>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-lg-4">
+                    <div class="glass-card text-center">
+                        <i class="bi bi-bootstrap card-icon"></i>
+                        <h4>Bootstrap</h4>
+                        <p>Mobile-first responsive design.</p>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-lg-4">
+                    <div class="glass-card text-center">
+                        <i class="bi bi-code-square card-icon"></i>
+                        <h4>Python</h4>
+                        <p>Programming and problem-solving.</p>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-lg-4">
+                    <div class="glass-card text-center">
+                        <i class="bi bi-cpu card-icon"></i>
+                        <h4>AI & Data Science</h4>
+                        <p>Intelligent systems and data analysis.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="alternate">
+        <div class="container reveal">
+
+            <h2 class="section-title gradient-text">
+                My Projects
+            </h2>
+
+            <div class="section-line"></div>
+
+            <p class="section-subtitle">
+                Projects and practical work
+            </p>
+
+            <div class="row g-4">
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card">
+
+                        <img class="project-img"
+                             src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=80"
+                             alt="Web development workspace">
+
+                        <h4>Personal Portfolio</h4>
+
+                        <p>
+                            A responsive personal portfolio
+                            with a dark purple theme, animations
+                            and interactive navigation.
+                        </p>
+
+                        <span class="project-tag">HTML</span>
+                        <span class="project-tag">CSS</span>
+                        <span class="project-tag">Bootstrap</span>
+                        <span class="project-tag">JavaScript</span>
+
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card">
+
+                        <img class="project-img"
+                             src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80"
+                             alt="Data analytics dashboard">
+
+                        <h4>Data Analysis Project</h4>
+
+                        <p>
+                            Add your data science project
+                            description here, including its
+                            purpose and results.
+                        </p>
+
+                        <span class="project-tag">Python</span>
+                        <span class="project-tag">Data Science</span>
+
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card">
+
+                        <img class="project-img"
+                             src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=700&q=80"
+                             alt="Artificial intelligence concept">
+
+                        <h4>AI Project</h4>
+
+                        <p>
+                            Add your artificial intelligence
+                            or machine learning project here.
+                        </p>
+
+                        <span class="project-tag">AI</span>
+                        <span class="project-tag">Machine Learning</span>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <div class="container reveal">
+
+            <h2 class="section-title gradient-text">
+                Contact Me
+            </h2>
+
+            <div class="section-line"></div>
+
+            <p class="section-subtitle">
+                Let's connect
+            </p>
+
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-6">
+
+                    <a class="contact-link"
+                       href="mailto:riteshvivek640@gmail.com">
+                        <i class="bi bi-envelope"></i>
+                        riteshvivek640@gmail.com
+                    </a>
+
+                    <div class="contact-link">
+                        <i class="bi bi-geo-alt"></i>
+                        Nashik, Maharashtra, India
+                    </div>
+
+                    <!-- Replace with your actual profile URLs -->
+
+                    <div class="d-flex flex-wrap
+                                justify-content-center gap-3 mt-4">
+
+                        <a href="https://github.com/YOUR_USERNAME"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn btn-outline-purple">
+                            <i class="bi bi-github"></i>
+                            GitHub
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/YOUR_USERNAME/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn btn-outline-purple">
+                            <i class="bi bi-linkedin"></i>
+                            LinkedIn
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p class="mb-1">
+            &copy; <span id="year"></span>
+            Vivek Ritesh Labade
+        </p>
+        <small>Designed with HTML, CSS & Bootstrap</small>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="backToTop" aria-label="Back to top">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <!-- Bootstrap JavaScript Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <!-- Internal JavaScript -->
+    <script>
+        // Typing animation
+        const roles = [
+            "AI & DS Student",
+            "Engineering Student",
+            "Tech Enthusiast",
+            "Web Developer"
+        ];
+
+        const typingElement = document.getElementById("typing");
+
+        let roleIndex = 0;
+        let charIndex = 0;
+        let deleting = false;
+
+        function typeText() {
+            const currentRole = roles[roleIndex];
+
+            if (!deleting) {
+                charIndex++;
+            } else {
+                charIndex--;
+            }
+
+            typingElement.textContent =
+                currentRole.substring(0, charIndex);
+
+            let speed = deleting ? 45 : 90;
+
+            if (!deleting && charIndex === currentRole.length) {
+                deleting = true;
+                speed = 1600;
+            } else if (deleting && charIndex === 0) {
+                deleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                speed = 300;
+            }
+
+            setTimeout(typeText, speed);
+        }
+
+        if (!window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches) {
+            typeText();
+        }
+
+        // Scroll reveal animation
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.1 }
+        );
+
+        document.querySelectorAll(".reveal").forEach((el) => {
+            observer.observe(el);
+        });
+
+        // Back to top button
+        const topButton = document.getElementById("backToTop");
+
+        window.addEventListener("scroll", () => {
+            topButton.style.display =
+                window.scrollY > 400 ? "block" : "none";
+        });
+
+        topButton.addEventListener("click", () => {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+
+        // Automatically update copyright year
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+        // Close mobile navigation after clicking a link
+        document.querySelectorAll("#navbarMenu .nav-link")
+            .forEach((link) => {
+                link.addEventListener("click", () => {
+                    const menu = document.getElementById("navbarMenu");
+
+                    if (menu.classList.contains("show")) {
+                        bootstrap.Collapse.getOrCreateInstance(menu)
+                            .hide();
+                    }
+                });
+            });
+    </script>
+
+</body>
+</html>
